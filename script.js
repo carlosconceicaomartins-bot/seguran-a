@@ -42,3 +42,33 @@ let btnLeitura = document.querySelector(".botao-leitura");
 btnLeitura.addEventListener("click", lerEmVozAlta);
 
 function lerEmVozAlta() {
+    
+if (lendo == true) {
+
+    if (speechSynthesis.paused == true){
+
+        speechSynthesis.resume();
+    } else {
+
+        speechSynthesis.pause();
+    }
+    return;
+}
+
+let conteudo = document.querySelector("main");
+let texto = conteudo.innerText;
+
+let fala = new SpeechSynthesisUtterance(texto);
+
+fala.lang = "pt-BR";
+fala.onend = finalizarLeitura;
+
+lendo = true
+
+speechSynthesis.cancel();
+speechSynthesis.speak(fala);
+}
+
+function finalizarLeitura() {
+    lendo = false;
+}
